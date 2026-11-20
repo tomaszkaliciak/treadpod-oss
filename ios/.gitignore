@@ -1,0 +1,7 @@
+tools/treadpod
+.DS_Store
+xcuserdata/
+DerivedData/
+*.xcodeproj/
+Config/Local.xcconfig
+build/

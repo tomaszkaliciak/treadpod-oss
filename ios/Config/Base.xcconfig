@@ -1,0 +1,6 @@
+// Shared settings. Put your own values in Config/Local.xcconfig (git-ignored):
+//   DEVELOPMENT_TEAM = YOURTEAMID
+//   TREADPOD_BUNDLE_ID = com.yourname.treadpod
+// If you change the bundle ID, rebuild the Open COROS shortcut too (see tools/make_open_coros_shortcut.py).
+TREADPOD_BUNDLE_ID = com.example.treadpod
+#include? "Local.xcconfig"

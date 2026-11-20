@@ -1,0 +1,93 @@
+name: TreadPod
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  TreadPod:
+    type: application
+    platform: iOS
+    sources: [TreadPod]
+    dependencies:
+      - target: TreadPodShare
+    entitlements:
+      path: TreadPod/TreadPod.entitlements
+      properties:
+        com.apple.security.application-groups: ["group.$(TREADPOD_BUNDLE_ID)"]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(TREADPOD_BUNDLE_ID)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: "TreadPod acts as a running footpod so your watch can record treadmill speed."
+        INFOPLIST_KEY_CFBundleDisplayName: TreadPod
+        INFOPLIST_KEY_UIFileSharingEnabled: YES
+        INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: YES
+    info:
+      path: TreadPod/Info.plist
+      properties:
+        UIBackgroundModes: [bluetooth-peripheral, bluetooth-central]
+        LSApplicationQueriesSchemes: [coros, corosapp, coros-app, corosfit, coroswatch, yftech]
+        ITSAppUsesNonExemptEncryption: false
+        TreadPodAppGroup: group.$(TREADPOD_BUNDLE_ID)
+  TreadPodShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - TreadPodShare
+      - TreadPod/Run/Intervals.swift
+      - TreadPod/Run/CorosWorkoutImport.swift
+    entitlements:
+      path: TreadPodShare/TreadPodShare.entitlements
+      properties:
+        com.apple.security.application-groups: ["group.$(TREADPOD_BUNDLE_ID)"]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(TREADPOD_BUNDLE_ID).share
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: TreadPod
+        APPLICATION_EXTENSION_API_ONLY: YES
+    info:
+      path: TreadPodShare/Info.plist
+      properties:
+        TreadPodAppGroup: group.$(TREADPOD_BUNDLE_ID)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsWebURLWithMaxCount: 1
+              NSExtensionActivationSupportsText: true
+  TreadPodTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [TreadPodTests]
+    dependencies:
+      - target: TreadPod
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+schemes:
+  TreadPod:
+    build:
+      targets:
+        TreadPod: all
+        TreadPodTests: [test]
+    test:
+      targets: [TreadPodTests]

@@ -1,0 +1,16 @@
+[project]
+name = "treadpod-pod"
+version = "0.1.0"
+description = "Raspberry Pi footpod that relays treadmill speed from the TreadPod iPhone app to a COROS watch"
+requires-python = ">=3.11"
+dependencies = ["bless==0.3.0"]
+
+[project.scripts]
+treadpod-pod = "treadpod_pod.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["treadpod_pod"]

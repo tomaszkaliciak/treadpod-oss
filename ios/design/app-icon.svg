@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- TreadPod app icon: a treadmill belt in perspective with a pace line in the heart-rate zone colors.
+       Render: rsvg-convert -w 1024 -h 1024 app-icon.svg | magick - -background "#07090B" -alpha remove -alpha off AppIcon.png -->
+  <defs>
+    <radialGradient id="bg" cx="512" cy="760" r="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1B2027"/>
+      <stop offset="1" stop-color="#07090B"/>
+    </radialGradient>
+    <linearGradient id="belt" x1="0" y1="1024" x2="0" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22272E"/>
+      <stop offset="1" stop-color="#101317"/>
+    </linearGradient>
+    <linearGradient id="pace" x1="0" y1="1024" x2="0" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4DA3FF"/>
+      <stop offset="0.38" stop-color="#33D666"/>
+      <stop offset="0.7" stop-color="#FFD60A"/>
+      <stop offset="1" stop-color="#FF940A"/>
+    </linearGradient>
+    <linearGradient id="horizon" x1="0" y1="180" x2="0" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF940A" stop-opacity="0"/>
+      <stop offset="0.6" stop-color="#FF940A" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FF940A" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-10%" width="200%" height="120%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect x="0" y="180" width="1024" height="150" fill="url(#horizon)"/>
+
+  <!-- Belt -->
+  <polygon points="40,1024 984,1024 606,262 418,262" fill="url(#belt)"/>
+  <!-- Slats, closer together toward the far end -->
+  <g stroke="#2E343C" stroke-linecap="round">
+    <line x1="379" y1="341" x2="645" y2="341" stroke-width="3"/>
+    <line x1="331" y1="438" x2="693" y2="438" stroke-width="4"/>
+    <line x1="273" y1="555" x2="751" y2="555" stroke-width="6"/>
+    <line x1="205" y1="692" x2="819" y2="692" stroke-width="8"/>
+    <line x1="127" y1="849" x2="897" y2="849" stroke-width="10"/>
+  </g>
+  <!-- Side rails -->
+  <g stroke="#454C55" stroke-linecap="round" fill="none">
+    <line x1="40" y1="1024" x2="418" y2="262" stroke-width="14"/>
+    <line x1="984" y1="1024" x2="606" y2="262" stroke-width="14"/>
+  </g>
+
+  <!-- Pace line with glow -->
+  <polygon points="470,1024 554,1024 520,272 504,272" fill="url(#pace)" filter="url(#glow)" opacity="0.85"/>
+  <polygon points="476,1024 548,1024 518,272 506,272" fill="url(#pace)"/>
+  <circle cx="512" cy="270" r="18" fill="#FF940A"/>
+  <circle cx="512" cy="270" r="9" fill="#FFF3D6"/>
+</svg>
