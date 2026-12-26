@@ -30,6 +30,21 @@ The phone paired with the watch can't also be its footpod. A Raspberry Pi 5 can:
 iPhone (TreadPod) --control service--> Raspberry Pi --RSC footpod--> COROS watch
 ```
 
+## Android app and ESP32 footpod (this fork)
+
+This fork also adds:
+
+- `android/` — Android app (Jetpack Compose). Sets treadmill speed and incline and bridges to the M5NanoC6 footpod so the watch can read belt speed without pausing the COROS app on your phone.
+- `m5nanoc6-pod/` — Firmware for the M5Stack NanoC6 (ESP32-C6). Acts as an external BLE footpod (`0x1814`) for the COROS watch and receives speed from the TreadPod Android app. See [m5nanoc6-pod/README.md](m5nanoc6-pod/README.md).
+
+### How iOS, Android and the Pi/ESP32 footpod differ
+
+- **iOS** — the iPhone is paired with the COROS watch, so TreadPod on iOS reads the watch's live heart rate and pause state directly (see "How it works"). The phone can't also be the watch's footpod, which is why a separate device (Raspberry Pi, or the ESP32 below) broadcasts the footpod signal.
+- **Android** — Unlike iOS (which shares a single system-level BLE connection across apps via `retrieveConnectedPeripherals`), Android gives each app an isolated GATT client, and the COROS watch only accepts one active phone connection at a time. Since the COROS app holds that connection in the background, a second app cannot attach to it or read the watch's live heart rate. For display and run summaries on the phone, the Android app reads an external BLE heart rate strap directly (while the watch tracks heart rate independently). Separately, the app sends the tapped speed to the M5NanoC6 footpod, which broadcasts a standard RSC footpod signal to the watch.
+- **Raspberry Pi (`pi-pod/`)** — another way to fill the footpod role: a Pi 5 advertises the RSC footpod service and relays speed from the phone to the watch.
+
+Android screenshots will be added in a separate update after the New Year.
+
 ## Status
 
 Personal project, used on real treadmill runs with a COROS APEX Pro. Other COROS models may work but are untested. Units are mph only.
@@ -75,6 +90,8 @@ cd pi-pod && python3 -m unittest
 | Folder | What it is |
 |---|---|
 | `ios/` | iPhone app (SwiftUI) with a share extension for COROS workout links, tests, and a Mac footpod test tool in `tools/` |
+| `android/` | Android app (Compose) that sets speed/incline and bridges to the M5NanoC6 footpod |
+| `m5nanoc6-pod/` | ESP32-C6 (M5Stack NanoC6) BLE footpod firmware (C++, PlatformIO) |
 | `pi-pod/` | Raspberry Pi footpod (Python, bless) |
 | `docs/coros-protocol.md` | What's known about the COROS watch's Bluetooth protocol, the footpod format and the run file format |
 

@@ -2,3 +2,12 @@
 .idea/
 .vscode/
 *.swp
+
+# Gradle / Android build outputs
+build/
+.gradle/
+**/build/
+local.properties
+
+# PlatformIO / ESP32 build outputs
+.pio/
